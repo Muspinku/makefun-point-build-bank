@@ -13,12 +13,18 @@ TAGLINE = (
 )
 
 
+def verify(line: str) -> str:
+    """Guard the contest rules: one line, 1-140 characters, on pitch."""
+    assert 1 <= len(line) <= 140, len(line)
+    assert "\n" not in line and "\r" not in line
+    assert "make.fun" in line and "USDC" in line
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(TAGLINE) <= 140
-    assert "\n" not in TAGLINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(TAGLINE)
+        fh.write(verify(TAGLINE))
 
 
 if __name__ == "__main__":
